@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Экивоки: Медиацентр</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ЭКИВОКИ: МЕДИАЦЕНТР</h1>
+    </header>
+
+    <!-- Панель настройки перед началом игры -->
+    <section id="setup-panel" class="panel">
+      <h2>Настройки игры</h2>
+      <div class="team-setup-controls">
+        <label for="team-count">Количество команд (до 5):</label>
+        <select id="team-count">
+          <option value="1">1 команда</option>
+          <option value="2" selected>2 команды</option>
+          <option value="3">3 команды</option>
+          <option value="4">4 команды</option>
+          <option value="5">5 команд</option>
+        </select>
+      </div>
+      <div id="team-names-inputs" class="team-inputs-grid"></div>
+      <button id="start-game-btn" class="btn primary-btn">Начать игру</button>
+    </section>
+
+    <!-- Игровой интерфейс -->
+    <main id="game-panel" class="panel hidden">
+      <!-- Табло команд -->
+      <div class="turn-banner">Ход команды: <strong id="current-team-name">Команда 1</strong></div>
+      <div id="scoreboard" class="scoreboard"></div>
+
+      <!-- Зона броска кубика -->
+      <section class="dice-section">
+        <div class="deck-visuals" aria-label="Выбранная колода">
+          <div id="main-deck-visual" class="deck-visual main-deck">
+            <span class="deck-icon">A</span>
+            <span>Основа</span>
+            <small>кубик 1-5</small>
+          </div>
+          <div id="spec-deck-visual" class="deck-visual spec-deck">
+            <span class="deck-icon">6</span>
+            <span>Спецколода</span>
+            <small>кубик 6</small>
+          </div>
+        </div>
+        <button id="roll-dice-btn" class="btn dice-btn">🎲 Бросить кубик</button>
+        <div id="dice-result" class="dice-result">?</div>
+        <div id="deck-indicator" class="deck-indicator">Бросьте кубик для выбора колоды</div>
+      </section>
+
+      <!-- Отображение карточки -->
+      <section id="card-display" class="card hidden">
+        <div class="card-header">
+          <span id="card-deck-badge" class="badge">Колода</span>
+          <button id="card-word" class="card-word is-blurred" type="button" aria-label="Показать слово">СЛОВО</button>
+        </div>
+        <div class="card-body">
+          <p id="task-description" class="task-description">
+            Описание задания появится здесь...
+          </p>
+        </div>
+      </section>
+
+      <!-- Управление баллами и ходом -->
+      <section class="controls-section">
+        <div class="score-controls">
+          <button id="add-point-btn" class="btn score-btn">+1 балл</button>
+          <button id="sub-point-btn" class="btn score-btn danger">-1 балл</button>
+        </div>
+        <button id="next-turn-btn" class="btn next-btn">Следующий ход ➔</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="cart/oneCalode.js"></script>
+  <script src="cart/thoCalode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
