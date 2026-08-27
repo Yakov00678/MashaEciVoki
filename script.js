@@ -4,6 +4,20 @@ const TEAM_COLORS = ['#e4572e', '#2878b5', '#2a9d8f', '#d99524', '#8064a2'];
 // Динамические массивы для вытягивания карточек без повторов
 let availableMainDeck = [];
 let availableSpecDeck = [];
+const excludedSpecCardIds = new Set([
+  4, 7, 9, 10, 13, 14, 16, 17,
+  ...Array.from({ length: 5 }, (_, index) => index + 19),
+  29,
+  ...Array.from({ length: 10 }, (_, index) => index + 31),
+  ...Array.from({ length: 3 }, (_, index) => index + 43),
+  ...Array.from({ length: 7 }, (_, index) => index + 49),
+  ...Array.from({ length: 17 }, (_, index) => index + 57),
+  ...Array.from({ length: 27 }, (_, index) => index + 75),
+  ...Array.from({ length: 18 }, (_, index) => index + 103),
+  ...Array.from({ length: 19 }, (_, index) => index + 122),
+  ...Array.from({ length: 61 }, (_, index) => index + 141),
+  ...Array.from({ length: 38 }, (_, index) => index + 203)
+]);
 
 // Состояние игры
 let teams = [];
@@ -60,14 +74,14 @@ function parseCsvLine(line) {
   return cells;
 }
 
-function parseDeck(exportedData) {
+function parseDeck(exportedData, excludedIds = new Set()) {
   const table = exportedData.find((item) => item.id === 'txt1')?.value;
   if (!table) return [];
   const rows = table.split(/\r?\n/).filter(Boolean).map(parseCsvLine);
   const headers = rows[1];
   return rows.slice(2).map((row) => Object.fromEntries(
     headers.map((header, index) => [header, row[index] || ''])
-  ));
+  )).filter((card) => !excludedIds.has(Number(card['№'])));
 }
 
 // Генерация полей ввода имён команд при выборе количества
@@ -92,7 +106,7 @@ teamCountSelect.addEventListener('change', renderTeamInputs);
 // Нажатие кнопки "Начать игру"
 startGameBtn.addEventListener('click', () => {
   const mainDeck = parseDeck(window.oneDeckExport || []);
-  const specDeck = parseDeck(window.twoDeckExport || []);
+  const specDeck = parseDeck(window.twoDeckExport || [], excludedSpecCardIds);
   if (!mainDeck.length || !specDeck.length) {
     alert('Не удалось загрузить карточки. Проверьте файлы в папке cart.');
     return;
